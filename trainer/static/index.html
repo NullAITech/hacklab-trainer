@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HACKLAB TRAINER — Zero to Pentest Scripting</title>
+<meta name="description" content="Open-source local 0-to-hero Python and pentest-scripting lab: interactive lectures, live runnable examples, Python playground, line-numbered workbench, beginner coach, and automated checks.">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="brand-mark">//</span><span class="brand-name">HACKLAB</span><span class="brand-rest"> TRAINER</span>
+  </div>
+  <div class="top-right">
+    <div class="prog-wrap" title="Acceptance checks passed across all stages">
+      <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+      <span class="progress" id="progress">0/0<span class="prog-unit"> checks</span></span>
+    </div>
+    <button id="btn-verify-all" class="toggle hide-sm" type="button" title="Run checks across every script you have written on disk">AUDIT ALL</button>
+    <button id="btn-play" class="toggle cyan-toggle" type="button" aria-expanded="false" title="Open free Python scratchpad sandbox">PLAYGROUND</button>
+    <button id="btn-cheat" class="toggle" type="button" aria-expanded="false" title="Open Python + Pentest syntax cheat sheet">CHEAT SHEET</button>
+    <button id="btn-split" class="toggle split-toggle" type="button" aria-pressed="true" title="Toggle side-by-side workbench on wide screens">SPLIT: ON</button>
+    <button id="eli5" class="toggle" type="button" aria-pressed="true" title="Switch concept depth between ELI5 and technical">ELI5: ON</button>
+  </div>
+</header>
+
+<nav class="rail" id="rail" aria-label="curriculum lessons"></nav>
+
+<main id="view" tabindex="-1"></main>
+
+<aside id="cheat-drawer" class="drawer" hidden aria-label="Python and pentest syntax cheat sheet">
+  <div class="drawer-head">
+    <div>
+      <div class="drawer-eyebrow">QUICK REFERENCE</div>
+      <h2>Python &amp; Pentest Cheat Sheet</h2>
+    </div>
+    <button id="cheat-close" class="btn" type="button" aria-label="Close cheat sheet">CLOSE</button>
+  </div>
+  <div id="cheat-body" class="drawer-body"></div>
+</aside>
+
+<aside id="play-drawer" class="drawer wide" hidden aria-label="Python scratchpad playground">
+  <div class="drawer-head">
+    <div>
+      <div class="drawer-eyebrow">FREE SANDBOX &middot; NEVER TOUCHES YOUR FILES</div>
+      <h2>Python Scratchpad Playground</h2>
+    </div>
+    <button id="play-close" class="btn" type="button" aria-label="Close playground">CLOSE</button>
+  </div>
+  <div class="drawer-body">
+    <div class="play-presets" id="play-presets" aria-label="Starter presets"></div>
+    <div class="play-bar">
+      <input id="play-args" type="text" spellcheck="false" placeholder="optional args (sys.argv[1:])" aria-label="playground arguments">
+      <button id="play-run" class="btn primary" type="button">RUN SANDBOX</button>
+    </div>
+    <textarea id="play-code" class="play-code" spellcheck="false" aria-label="playground python code" autocapitalize="off" autocomplete="off"></textarea>
+    <div class="play-meta" id="play-meta">Ctrl+Enter runs &middot; isolated temp sandbox</div>
+    <pre id="play-out" class="term empty" aria-label="playground output">Click RUN SANDBOX to test any Python idea live.</pre>
+    <div id="play-coach" class="coach" aria-live="polite"></div>
+  </div>
+</aside>
+
+<div id="drawer-backdrop" class="backdrop" hidden></div>
+
+<footer class="foot">
+  <span>lab target <a id="lablink" href="/lab/">/lab/</a></span>
+  <span>scope: 127.0.0.1 + private ranges only</span>
+  <span class="foot-brand">Engineered by <a href="https://nullai.tech" target="_blank" rel="noopener noreferrer">Neal Frazier Tech (@1nc0gn30) &bull; NullAI Platform</a> &middot; <a href="https://github.com/NullAITech/hacklab-trainer" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="https://buy.stripe.com/3cIfZg27PdKo2D64Ocfw40X" target="_blank" rel="noopener noreferrer">Buy Us a Coffee</a></span>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

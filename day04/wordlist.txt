@@ -1,0 +1,9 @@
+# Day 04 wordlist - tried against the trainer lab target
+admin
+robots.txt
+.git
+backup
+login
+api
+index.html
+server-status
