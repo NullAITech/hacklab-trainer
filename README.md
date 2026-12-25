@@ -1,8 +1,41 @@
+<div align="center">
+
+<img src="./docs/media/hero-banner.jpg" alt="HackLab Trainer — Nano Banana generated technical cyber-radar and circuit workstation artwork" width="100%" />
+
 # HackLab Trainer
 
 **Zero-to-Hero Python & Pentest-Scripting Console** — a 100% local, open-access, hermetic web workbench that teaches complete beginners Python syntax and walks them straight into writing real offensive-security tooling against a built-in loopback practice lab.
 
+[![Verify Curriculum References](https://github.com/NullAITech/hacklab-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/NullAITech/hacklab-trainer/actions/workflows/ci.yml)
+[![Modules](https://img.shields.io/badge/Curriculum-19_Modules_%C2%B7_61_Checks-b8f05e?style=flat&labelColor=101414)](#what-it-includes)
+[![Live Examples](https://img.shields.io/badge/Sandbox-24_Live_Examples-67d8ef?style=flat&labelColor=101414)](#live-screenshots)
+[![License: MIT](https://img.shields.io/badge/License-MIT-e8ece5?style=flat&labelColor=101414)](./LICENSE)
+
 Zero external CDNs. Zero paywalls. Zero cloud accounts. Just `python3 trainer/server.py` and start building.
+
+</div>
+
+---
+
+## Visual Walkthrough (Auto-Playing Demo)
+
+<div align="center">
+
+<img src="./docs/media/showcase.gif" alt="HackLab Trainer animated showcase walkthrough showing install, split workbench, live examples, Python playground, and OffSec drills" width="100%" />
+
+<sub>Full 720p H.264 showcase video available in <a href="./docs/media/showcase.mp4"><code>docs/media/showcase.mp4</code></a></sub>
+
+</div>
+
+---
+
+## 3-Step Visual Guide — What It Does · Install · Use
+
+*Click any slide to view full resolution.*
+
+| 01 · What It Does | 02 · Install in 30 Seconds | 03 · How To Use Daily |
+|---|---|---|
+| [![Slide 01 — Overview](./docs/media/slide-01-what.png)](./docs/media/slide-01-what.png) | [![Slide 02 — Install](./docs/media/slide-02-install.png)](./docs/media/slide-02-install.png) | [![Slide 03 — Workflow](./docs/media/slide-03-use.png)](./docs/media/slide-03-use.png) |
 
 ---
 
@@ -17,6 +50,29 @@ python3 trainer/server.py
 
 Open **`http://127.0.0.1:8199/`** in your browser.
 *(Override the port anytime with `TRAINER_PORT=9000 python3 trainer/server.py`.)*
+
+---
+
+## Live Screenshots
+
+| Split-Pane Guided Workbench (`py00a`) | Interactive Live Examples (`py01`) |
+|---|---|
+| ![Split-Pane Guided Workbench](./docs/media/screenshot-workbench.png) | ![Interactive Live Examples with inline Python execution](./docs/media/screenshot-examples.png) |
+| **Learn Left, Code Right** — Mental Model diagram, 3 Key Takeaways, and line-numbered Python editor side-by-side. | **24 Live Runnable Examples** — Edit and run snippets directly inside lectures with line-by-line notes. |
+
+| Free Python Scratchpad Playground | OffSec Drills + Built-In `/lab/` Target |
+|---|---|
+| ![Python Scratchpad Playground Drawer](./docs/media/screenshot-playground.png) | ![Port Scanner drill with risograph radar plate and function map](./docs/media/screenshot-drill.png) |
+| **Isolated Sandbox Drawer** — Test f-strings, loops, sockets, or `requests` with presets without touching your lesson files. | **Real OffSec Drills** — Threaded port scanner, banner grabber, dir brute-forcer, XSS, and blind SQLi probes. |
+
+<details>
+<summary><strong>More Live Views — Built-In Vulnerable <code>/lab/</code> Inspector &amp; Mobile Responsive UI</strong></summary>
+
+| Built-In Loopback Practice Target (`/lab/`) | Mobile Responsive (390px) |
+|---|---|
+| ![Built-in vulnerable lab target inspector](./docs/media/screenshot-lab.png) | <img src="./docs/media/screenshot-mobile.png" alt="HackLab Trainer mobile responsive layout" width="300" /> |
+
+</details>
 
 ---
 
@@ -55,6 +111,7 @@ python3 trainer/tests/verify_references.py
 
 ```text
 hacklab-trainer/
+├── docs/media/              # Nano Banana hero banner, 3-step visual slides, screenshots, GIF & MP4 showcase
 ├── trainer/
 │   ├── server.py            # Loopback HTTP server, /lab/ sandbox, banner & tarpit listeners, runner + coach
 │   ├── curriculum.py        # Drills day01-day05 + roadmap
