@@ -768,10 +768,30 @@ if __name__ == "__main__":
     },
 ]
 
-# Python-from-zero lessons (py01+) live in modules_python.py; web drills (day06+) in modules_web.py
+# Python-from-zero lessons (py00a-py12), Pentest Bridge (net01-net04),
+# OffSec Drills (day01-day10), and AI Security (ai01-ai04)
 from modules_python import MODULES_PY  # noqa: E402
 from modules_web import MODULES_WEB  # noqa: E402
+from modules_extra import (  # noqa: E402
+    MODULES_PY_EXTRA,
+    MODULES_BRIDGE_EXTRA,
+    MODULES_DRILLS_EXTRA,
+    MODULES_AI,
+)
 
-MODULES = MODULES_PY + MODULES + MODULES_WEB
+# Split base MODULES_PY so net01 (bridge) sits cleanly after py12
+_PY_ONLY = [m for m in MODULES_PY if m.get("track") != "bridge"]
+_BRIDGE_BASE = [m for m in MODULES_PY if m.get("track") == "bridge"]
+
+MODULES = (
+    _PY_ONLY
+    + MODULES_PY_EXTRA
+    + _BRIDGE_BASE
+    + MODULES_BRIDGE_EXTRA
+    + MODULES
+    + MODULES_WEB
+    + MODULES_DRILLS_EXTRA
+    + MODULES_AI
+)
 
 MODULE_BY_ID = {m["id"]: m for m in MODULES}

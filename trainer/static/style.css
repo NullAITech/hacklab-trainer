@@ -247,6 +247,7 @@ body.no-split .mod { max-width: 960px; }
 }
 .badge.bridge { color: var(--cyan); border-color: rgba(103, 216, 239, 0.35); }
 .badge.drill { color: var(--amber); border-color: rgba(239, 178, 92, 0.35); }
+.badge.ai { color: #5eead4; border-color: rgba(94, 234, 212, 0.4); }
 .mod-head h1 {
   margin: 0;
   font: 700 26px/1.15 var(--mono);

@@ -344,6 +344,7 @@ function renderRail() {
     { key: 'python', label: '01 · Python From Zero' },
     { key: 'bridge', label: '02 · Pentest Bridge' },
     { key: 'drill', label: '03 · OffSec Drills' },
+    { key: 'ai', label: '04 · AI Security (OWASP)' },
   ];
   const nextUp = firstUnfinishedId();
   let html = '';
@@ -460,8 +461,12 @@ function renderModule() {
 
   const stageLabel = m.track === 'python'
     ? 'STAGE 01 · PYTHON FROM ZERO'
-    : (m.track === 'bridge' ? 'STAGE 02 · PENTEST BRIDGE' : 'STAGE 03 · OFFSEC DRILLS');
-  const badgeCls = m.track === 'bridge' ? 'badge bridge' : (m.track === 'drill' ? 'badge drill' : 'badge');
+    : (m.track === 'bridge'
+      ? 'STAGE 02 · PENTEST BRIDGE'
+      : (m.track === 'ai' ? 'STAGE 04 · AI SECURITY (OWASP LLM)' : 'STAGE 03 · OFFSEC DRILLS'));
+  const badgeCls = m.track === 'bridge'
+    ? 'badge bridge'
+    : (m.track === 'ai' ? 'badge ai' : (m.track === 'drill' ? 'badge drill' : 'badge'));
 
   /* Art plate (drills) */
   let artHtml = '';

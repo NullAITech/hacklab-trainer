@@ -7,8 +7,8 @@
 **Zero-to-Hero Python & Pentest-Scripting Console** — a 100% local, open-access, hermetic web workbench that teaches complete beginners Python syntax and walks them straight into writing real offensive-security tooling against a built-in loopback practice lab.
 
 [![Verify Curriculum References](https://github.com/NullAITech/hacklab-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/NullAITech/hacklab-trainer/actions/workflows/ci.yml)
-[![Modules](https://img.shields.io/badge/Curriculum-19_Modules_%C2%B7_61_Checks-b8f05e?style=flat&labelColor=101414)](#what-it-includes)
-[![Live Examples](https://img.shields.io/badge/Sandbox-24_Live_Examples-67d8ef?style=flat&labelColor=101414)](#live-screenshots)
+[![Modules](https://img.shields.io/badge/Curriculum-32_Modules_%C2%B7_95_Checks-b8f05e?style=flat&labelColor=101414)](#what-it-includes)
+[![Live Examples](https://img.shields.io/badge/Sandbox-37_Live_Examples-67d8ef?style=flat&labelColor=101414)](#live-screenshots)
 [![License: MIT](https://img.shields.io/badge/License-MIT-e8ece5?style=flat&labelColor=101414)](./LICENSE)
 
 Zero external CDNs. Zero paywalls. Zero cloud accounts. Just `python3 trainer/server.py` and start building.
@@ -58,7 +58,7 @@ Open **`http://127.0.0.1:8199/`** in your browser.
 | Split-Pane Guided Workbench (`py00a`) | Interactive Live Examples (`py01`) |
 |---|---|
 | ![Split-Pane Guided Workbench](./docs/media/screenshot-workbench.png) | ![Interactive Live Examples with inline Python execution](./docs/media/screenshot-examples.png) |
-| **Learn Left, Code Right** — Mental Model diagram, 3 Key Takeaways, and line-numbered Python editor side-by-side. | **24 Live Runnable Examples** — Edit and run snippets directly inside lectures with line-by-line notes. |
+| **Learn Left, Code Right** — Mental Model diagram, 3 Key Takeaways, and line-numbered Python editor side-by-side. | **37 Live Runnable Examples** — Edit and run snippets directly inside lectures with line-by-line notes. |
 
 | Free Python Scratchpad Playground | OffSec Drills + Built-In `/lab/` Target |
 |---|---|
@@ -78,28 +78,29 @@ Open **`http://127.0.0.1:8199/`** in your browser.
 
 ## What It Includes
 
-- **19 Progressive Modules · 61 Automated Acceptance Checks** across 3 clear stages:
-  - **Stage 01 — Python From Zero (`py00a` → `py09`)**: Variables & `print()`, `if/else` & 4-space indentation, `sys.argv`, `int()` math, string cleaning (`split`/`strip`/`join`), lists & loops, FizzBuzz branching, functions & scope, dicts, error/file handling, and `argparse` CLIs.
-  - **Stage 02 — Pentest Bridge (`net01`)**: Raw TCP `socket.connect_ex()` + `requests.get()` against the live local lab.
-  - **Stage 03 — OffSec Drills (`day01` → `day07`)**: Threaded TCP Port Scanner, Multi-Port Banner Grabber, HTTP Security Header Auditor, Threaded Directory Brute Forcer, Login Form Credential Tester, Reflected XSS Checker, and Time-Based Blind SQLi Probe.
+- **32 Progressive Modules · 95 Automated Acceptance Checks** across 4 clear stages:
+  - **Stage 01 — Python From Zero (`py00a` → `py12`, 14 modules)**: Variables & `print()`, `if/else` & 4-space indentation, `sys.argv`, `int()` math, string cleaning (`split`/`strip`/`join`), lists & loops, FizzBuzz branching, functions & scope, dicts, error/file handling, `argparse` CLIs, JSON & API parsing (`json.loads`), Regular Expressions (`re.findall`), and safe Subprocess & CLI wrapping (`subprocess.run`).
+  - **Stage 02 — Pentest Bridge (`net01` → `net04`, 4 modules)**: Raw TCP `socket.connect_ex()` + `requests.get()`, URL & Query Anatomy (`urllib.parse`), Encoding & Hashing 101 (`base64` / `hashlib`), and Concurrent Workers (`ThreadPoolExecutor`).
+  - **Stage 03 — OffSec Drills (`day01` → `day10`, 10 modules)**: Threaded TCP Port Scanner, Multi-Port Banner Grabber, HTTP Security Header Auditor, Threaded Directory Brute Forcer, Login Form Credential Tester, Reflected XSS Checker, Time-Based Blind SQLi Probe, CORS & HTTP Methods Auditor, JWT Token Inspector, and Security Log Triage Report.
+  - **Stage 04 — AI Security / OWASP LLM (`ai01` → `ai04`, 4 modules)**: Direct Prompt Injection Probe (`OWASP LLM01`), System Prompt Leakage Audit (`OWASP LLM07`), Indirect RAG Document Injection Audit (`OWASP LLM01`), and AI Output & PII Guardrail Tester (`OWASP LLM02` & `LLM06`) — all running deterministically against built-in local `/lab/ai/*` mock endpoints with zero API keys required.
 - **Learn Left, Code Right (Split-Pane Workbench)**:
-  - **01 Lecture & Examples**: *Why Pentesters Care* bridge, ASCII *Mental Model · Data Flow* diagram, bite-sized lecture cards, ELI5/TECH concept toggle, and **24 live runnable mini-examples** (`POST /api/snippet`) with line-by-line annotations.
+  - **01 Lecture & Examples**: *Why Pentesters Care* bridge, ASCII *Mental Model · Data Flow* diagram, bite-sized lecture cards, ELI5/TECH concept toggle, and **37 live runnable mini-examples** (`POST /api/snippet`) with line-by-line annotations.
   - **02 Task & Build Guide**: Numbered acceptance targets, step-by-step build walkthrough with one-click **COPY STEP**, progressive hints, common pitfalls, and stretch goals.
   - **03 Quiz & Reference**: Interactive multiple-choice understanding checks, reference solution reveal, and a pure-JS **DIFF MY CODE VS REFERENCE** line diff viewer.
 - **Line-Numbered Editor + Plain-English Beginner Coach**:
   - Automatically diagnoses beginner snags beneath terminal output: missing `f` prefix (`Hello, {name}!`), bare expressions (`sys.argv[0]`, `len(sys.argv) > 1`), `NameError`, `IndexError`, `IndentationError`, `SyntaxError`, `ValueError`, and `TypeError`.
 - **Built-In Free Python Playground & Syntax Cheat Sheet**:
   - Click **PLAYGROUND** in the top bar for an isolated scratchpad with starter presets (`f-strings`, `list + loop`, `socket probe`, `requests GET`).
-  - Click **CHEAT SHEET** for a slide-over Python + Pentest syntax reference.
+  - Click **CHEAT SHEET** for a slide-over Python + Pentest + OWASP LLM syntax reference.
   - Click **AUDIT ALL** to run acceptance checks across every script you have saved on disk and persist progress to `.hacklab_progress.json`.
 - **Self-Contained Vulnerable Practice Lab (`/lab/`)**:
-  - Built directly into `trainer/server.py` (loopback `127.0.0.1` only): `/lab/admin` (200), `/lab/robots.txt` (200), `/lab/.git` (403), `/lab/login` (`admin:letmein`), `/lab/search?q=` (reflected XSS), `/lab/echo?q=` (safe control), `/lab/item?id=` (1.5s sleep blind SQLi), `/lab/itemno?id=` (safe control), plus built-in HTTP/TCP banner listeners and a silent tarpit port for timeout tests.
+  - Built directly into `trainer/server.py` (loopback `127.0.0.1` only): `/lab/admin` (200), `/lab/robots.txt` (200), `/lab/.git` (403), `/lab/login` (`admin:letmein`), `/lab/search?q=` (reflected XSS), `/lab/echo?q=` (safe control), `/lab/item?id=` (1.5s sleep blind SQLi), `/lab/itemno?id=` (safe control), `/lab/api/cors` & `/lab/api/safe` (CORS audit), `/lab/jwt/weak` & `/lab/jwt/strong` (JWT inspection), `/lab/logs` (auth log triage), `/lab/ai/chat` & `/lab/ai/chat-safe` (direct prompt injection & prompt leakage), `/lab/ai/rag` & `/lab/ai/rag-safe` (indirect RAG injection), `/lab/ai/filter-weak` & `/lab/ai/filter-safe` (PII/secret/HTML output guardrails), plus built-in HTTP/TCP banner listeners and a silent tarpit port for timeout tests.
 
 ---
 
 ## Verify Everything (Standalone Test Suite)
 
-Runs all 19 reference solutions against all 61 acceptance checks inside an isolated temp directory using an in-process ephemeral server:
+Runs all 32 reference solutions against all 95 acceptance checks inside an isolated temp directory using an in-process ephemeral server:
 
 ```bash
 python3 trainer/tests/verify_references.py
@@ -113,16 +114,20 @@ python3 trainer/tests/verify_references.py
 hacklab-trainer/
 ├── docs/media/              # Nano Banana hero banner, 3-step visual slides, screenshots, GIF & MP4 showcase
 ├── trainer/
-│   ├── server.py            # Loopback HTTP server, /lab/ sandbox, banner & tarpit listeners, runner + coach
-│   ├── curriculum.py        # Drills day01-day05 + roadmap
+│   ├── server.py            # Loopback HTTP server, /lab/ & /lab/ai/ sandboxes, banner & tarpit listeners, runner + coach
+│   ├── curriculum.py        # Drills day01-day05 + 4-stage curriculum assembly
 │   ├── modules_python.py    # Python From Zero (py00a-py09) + Pentest Bridge (net01)
 │   ├── modules_web.py       # Web exploitation drills (day06-day07)
-│   ├── lectures.py          # Mini-lectures, ASCII mental models, 24 runnable examples, cheat sheet
-│   ├── guides.py            # Key takeaways, step-by-step builds, expected runs
+│   ├── modules_extra.py     # Expanded Python (py10-py12), Bridge (net02-net04), Drills (day08-day10), AI Security (ai01-ai04)
+│   ├── lectures.py          # Mini-lectures, ASCII mental models, runnable examples, cheat sheet (Stages 01-03 core)
+│   ├── lectures_extra.py    # Mini-lectures, mental models, and runnable examples for the 13 expanded & AI modules
+│   ├── guides.py            # Key takeaways, step-by-step builds, expected runs (core)
+│   ├── guides_extra.py      # Key takeaways, step-by-step builds, expected runs (expanded & AI)
 │   ├── enrichment.py        # Drill pitfalls, stretch goals, quizzes
 │   ├── enrichment_py.py     # Python & bridge pitfalls, stretch goals, quizzes
+│   ├── enrichment_extra.py  # Pitfalls, stretch goals, and quizzes for expanded & AI modules
 │   ├── static/              # Hermetic vanilla HTML/CSS/JS + 16:9 risograph & motion art plates
-│   ├── tests/               # Self-contained CI verification suite (61 checks)
+│   ├── tests/               # Self-contained CI verification suite (32 modules, 95 checks)
 │   └── tools/               # Plate & motion-plate build scripts
 ├── py08/demo.txt            # File-reader fixture
 ├── day04/wordlist.txt       # Directory brute-force fixture wordlist

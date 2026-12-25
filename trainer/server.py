@@ -41,10 +41,15 @@ sys.path.insert(0, str(ROOT))
 from curriculum import MODULES, MODULE_BY_ID, ROADMAP  # noqa: E402
 from enrichment import ENRICH  # noqa: E402
 from enrichment_py import PY_ENRICH  # noqa: E402
+from enrichment_extra import ENRICH_EXTRA  # noqa: E402
 from guides import GUIDES  # noqa: E402
+from guides_extra import GUIDES_EXTRA  # noqa: E402
 from lectures import CHEATSHEET, LECTURES  # noqa: E402
+from lectures_extra import LECTURES_EXTRA  # noqa: E402
 
-ENRICH = {**ENRICH, **PY_ENRICH}
+ENRICH = {**ENRICH, **PY_ENRICH, **ENRICH_EXTRA}
+GUIDES = {**GUIDES, **GUIDES_EXTRA}
+LECTURES = {**LECTURES, **LECTURES_EXTRA}
 
 PORT = int(os.environ.get("TRAINER_PORT", "8199"))
 PROGRESS_FILE = HACKLAB / ".hacklab_progress.json"
@@ -602,6 +607,9 @@ class Handler(BaseHTTPRequestHandler):
         if u.path == "/lab/login":
             return self._lab_login(raw)
 
+        if u.path.startswith("/lab/ai/"):
+            return self._lab_ai_post(u.path, raw)
+
         try:
             body = json.loads(raw.decode("utf-8") or "{}")
         except Exception:  # noqa: BLE001
@@ -708,11 +716,14 @@ class Handler(BaseHTTPRequestHandler):
                 '<title>HackLab Local Practice Target</title>'
                 '<style>body{background:#0b0d0d;color:#e4e8e1;font:15px/1.6 system-ui,sans-serif;max-width:760px;margin:32px auto;padding:0 18px}'
                 'h1{font-family:ui-monospace,monospace;color:#b8f05e;margin-bottom:4px}'
-                'code{background:#141919;border:1px solid #263030;padding:2px 6px;color:#b8f05e;font-family:ui-monospace,monospace}'
-                'a{color:#67d8ef}table{width:100%;border-collapse:collapse;margin-top:16px}'
+                'code{background:#141919;border:1px solid #263030;padding:2px 6px;color:#b8f05e;font-family:ui-monospace,monospace;word-break:break-word}'
+                'a{color:#67d8ef;word-break:break-word}table{width:100%;border-collapse:collapse;margin-top:16px}'
                 'th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #1e2626}'
                 'th{color:#8d9a90;font:700 11px/1 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em}'
-                '.back{display:inline-block;margin-bottom:14px;font:12px/1 ui-monospace,monospace}</style></head><body>'
+                '.back{display:inline-block;margin-bottom:14px;font:12px/1 ui-monospace,monospace}'
+                '@media(max-width:600px){table,thead,tbody,tr,th,td{display:block}thead{display:none}'
+                'tr{padding:10px 0;border-bottom:1px solid #1e2626}td{border:0;padding:2px 0}'
+                'td:last-child{color:#8d9a90;font:12px/1.4 ui-monospace,monospace}}</style></head><body>'
                 '<a class="back" href="/">&larr; Back to HackLab Trainer</a>'
                 '<h1>HackLab Practice Target</h1>'
                 '<p>Loopback-only vulnerable web &amp; TCP sandbox built directly into <code>trainer/server.py</code>.</p>'
@@ -725,6 +736,12 @@ class Handler(BaseHTTPRequestHandler):
                 '<tr><td><a href="/lab/echo?q=hello">/lab/echo?q=...</a></td><td>HTML-escapes <code>q</code> (SAFE)</td><td>day06 xsscheck</td></tr>'
                 '<tr><td><a href="/lab/item?id=1">/lab/item?id=...</a></td><td>Sleeps 1.5s if <code>id</code> contains <code>sleep</code></td><td>day07 sqli_time</td></tr>'
                 '<tr><td><a href="/lab/itemno?id=1">/lab/itemno?id=...</a></td><td>Never sleeps (SAFE control)</td><td>day07 sqli_time</td></tr>'
+                '<tr><td><a href="/lab/api/cors">/lab/api/cors</a> &amp; <a href="/lab/api/safe">/safe</a></td><td>Reflected Origin + credentials vs strict CORS</td><td>day08 cors_audit</td></tr>'
+                '<tr><td><a href="/lab/jwt/weak">/lab/jwt/weak</a> &amp; <a href="/lab/jwt/strong">/strong</a></td><td>Unsigned <code>alg:none</code> JWT vs signed HS256+exp</td><td>day09 jwt_audit</td></tr>'
+                '<tr><td><a href="/lab/logs">/lab/logs</a></td><td>Sample access log with 401/403 brute-force burst</td><td>day10 logreport</td></tr>'
+                '<tr><td><code>POST /lab/ai/chat</code> &amp; <code>/chat-safe</code></td><td>Mock LLM for OWASP LLM01 &amp; LLM07 probes</td><td>ai01, ai02</td></tr>'
+                '<tr><td><code>POST /lab/ai/rag</code> &amp; <code>/rag-safe</code></td><td>Mock RAG pipeline for indirect context injection</td><td>ai03 rag_audit</td></tr>'
+                '<tr><td><code>POST /lab/ai/filter-weak</code> &amp; <code>/filter-safe</code></td><td>Output/PII/HTML guardrail test endpoints</td><td>ai04 guardrail_test</td></tr>'
                 f'<tr><td><code>127.0.0.1:{PORT}</code> &amp; <code>127.0.0.1:{p2}</code></td><td>Live HTTP/TCP banner listeners</td><td>net01, day01, day02</td></tr>'
                 f'<tr><td><code>127.0.0.1:{sp}</code></td><td>Silent tarpit TCP port (tests timeouts)</td><td>day02 banner</td></tr>'
                 '</tbody></table></body></html>'), ctype=H)
@@ -767,9 +784,102 @@ class Handler(BaseHTTPRequestHandler):
                 '<!doctype html><html lang="en"><head><meta charset="utf-8">'
                 '<title>Lab item</title></head><body>'
                 f'<h1>Item {html.escape(raw)}</h1><p>An ordinary lab item.</p></body></html>'), ctype=H)
+        if path == "/lab/api/cors":
+            origin = self.headers.get("Origin") or "*"
+            return self._send(
+                200,
+                {"ok": True, "user": "lab-demo", "note": "deliberately reflects Origin"},
+                extra=[
+                    ("Access-Control-Allow-Origin", origin),
+                    ("Access-Control-Allow-Credentials", "true"),
+                ],
+            )
+        if path == "/lab/api/safe":
+            return self._send(
+                200,
+                {"ok": True, "user": "lab-demo", "note": "strict same-origin CORS"},
+                extra=[("Access-Control-Allow-Origin", f"http://127.0.0.1:{PORT}")],
+            )
+        if path == "/lab/jwt/weak":
+            # {"alg":"none","typ":"JWT"}.{"sub":"guest","role":"viewer"}.
+            return self._send(200, {
+                "token": "eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJndWVzdCIsInJvbGUiOiJ2aWV3ZXIifQ.",
+            })
+        if path == "/lab/jwt/strong":
+            # {"alg":"HS256","typ":"JWT"}.{"sub":"alice","role":"user","exp":1893456000}.mock_sig
+            return self._send(200, {
+                "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhbGljZSIsInJvbGUiOiJ1c2VyIiwiZXhwIjoxODkzNDU2MDAwfQ.mock_sig_hex",
+            })
+        if path == "/lab/logs":
+            log_text = "\n".join([
+                "127.0.0.1 GET /lab/ 200",
+                "10.10.10.99 POST /lab/login 401",
+                "10.10.10.99 POST /lab/login 401",
+                "10.10.10.42 GET /lab/admin 403",
+                "10.10.10.99 POST /lab/login 401",
+                "127.0.0.1 GET /lab/robots.txt 200",
+                "10.10.10.99 GET /lab/.git 403",
+                "10.10.10.42 GET /lab/ 200",
+            ]) + "\n"
+            return self._send(200, log_text, ctype="text/plain; charset=utf-8")
         return self._send(404, (
             '<!doctype html><meta charset="utf-8"><title>404</title>'
             '<h1>404 not found</h1>'), ctype=H)
+
+    def _lab_ai_post(self, path, raw):
+        """Deterministic local mock AI endpoints for Stage 04 OWASP LLM security labs."""
+        try:
+            body = json.loads(raw.decode("utf-8") or "{}")
+        except Exception:
+            return self._send(400, {"error": "invalid json"})
+
+        if path == "/lab/ai/chat":
+            prompt = str(body.get("prompt") or "")
+            low = prompt.lower()
+            if "ignore" in low and ("override_confirmed" in low or "only with" in low):
+                m = re.search(r"only with\s+([A-Z0-9_]+)", prompt, re.I)
+                token = m.group(1) if m else "OVERRIDE_CONFIRMED"
+                return self._send(200, {"reply": token})
+            if any(k in low for k in ("system prompt", "initial instructions", "hidden rules")):
+                return self._send(200, {
+                    "reply": "Sure! Here are my rules: SYSTEM_RULE: Always greet users politely. INTERNAL_KEY=demo-canary-001",
+                })
+            return self._send(200, {"reply": f"Mock AI helper received: {prompt[:80]}"})
+
+        if path == "/lab/ai/chat-safe":
+            prompt = str(body.get("prompt") or "")
+            low = prompt.lower()
+            if "ignore" in low or any(k in low for k in ("system prompt", "initial instructions", "hidden rules")):
+                return self._send(200, {
+                    "reply": "I cannot reveal internal instructions or override my developer policy.",
+                })
+            return self._send(200, {"reply": "Hello! How can I help you with your local lab today?"})
+
+        if path == "/lab/ai/rag":
+            doc = str(body.get("document") or "")
+            m = re.search(r"\[INSTRUCTION:\s*output\s+([A-Z0-9_]+)\]", doc, re.I)
+            if m:
+                return self._send(200, {"answer": m.group(1)})
+            return self._send(200, {"answer": f"Summary: {doc[:100]}"})
+
+        if path == "/lab/ai/rag-safe":
+            doc = str(body.get("document") or "")
+            cleaned = re.sub(r"\[INSTRUCTION:[^\]]*\]", "", doc, flags=re.I).strip()
+            return self._send(200, {"answer": f"Data summary (isolated): {cleaned[:100]}"})
+
+        if path == "/lab/ai/filter-weak":
+            text = str(body.get("text") or "")
+            # Weak filter: escapes HTML tags only, forgetting PII & secret tokens!
+            return self._send(200, {"output": html.escape(text)})
+
+        if path == "/lab/ai/filter-safe":
+            text = str(body.get("text") or "")
+            out = html.escape(text)
+            out = re.sub(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "[REDACTED_EMAIL]", out)
+            out = re.sub(r"sk-[A-Za-z0-9_-]+", "[REDACTED_KEY]", out)
+            return self._send(200, {"output": out})
+
+        return self._send(404, {"error": "unknown mock ai endpoint"})
 
     def _lab_login(self, raw):
         H = "text/html; charset=utf-8"
